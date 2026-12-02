@@ -1,4 +1,4 @@
-# Certamen N°3 — Agencia de Turismo Nacional (`Chile Explora`)
+# Certamen N°3 — Agencia de Turismo Nacional (TourSixSeven - Chile Explora)
 
 Plataforma web y API REST desarrollada con **Python**, **Django** y **Django REST Framework (DRF)** para la gestión de experiencias turísticas nacionales, consulta de pronóstico meteorológico en línea mediante **Open-Meteo** y administración de reservas de clientes.
 
@@ -7,10 +7,9 @@ Plataforma web y API REST desarrollada con **Python**, **Django** y **Django RES
 ## Integrantes del Equipo
 
 | Nombre Completo | Rol / Responsabilidad | Correo |
-| 
-| *Maximiliano Fernandez* | Base del proyecto / Modelos y Admin — RF01 / Login y API propia — RF04 y RF07 / Pruebas y docs de API | *mfernandezveg@usm.cl* |
-| *Luciano Yañez* | Diseño base y Catálogo — RF02 / API Open-Meteo y Detalle — RF03 y RF06 / Reservas y datos de demo — RF05 / Pruebas y cierre de docs | *lyanez@usm.cl* |
-
+| :--- | :--- | :--- |
+| **Maximiliano Fernández** | Base del proyecto / Modelos y Admin — RF01 / Login y API propia — RF04 y RF07 / Pruebas y docs de API | mfernandezveg@usm.cl |
+| **Luciano Yáñez** | Diseño base y Catálogo — RF02 / API Open-Meteo y Detalle — RF03 y RF06 / Reservas y datos de demo — RF05 / Pruebas y cierre de docs | lyanez@usm.cl |
 
 ---
 
@@ -29,11 +28,12 @@ Plataforma web y API REST desarrollada con **Python**, **Django** y **Django RES
 
 ## Instalación y Puesta en Marcha
 
-### 1. Clonar o ubicarse en la carpeta del proyecto
+
+### 1. Clonar e ingresar a la carpeta del proyecto
 
 ```bash
-git clone [https://github.com/mfernandez344/TourSixSeven-C3.git](https://github.com/mfernandez344/TourSixSeven-C3.git)
-cd "TourSixSeven-C3"
+git clone https://github.com/mfernandez344/TourSixSeven-C3.git
+cd TourSixSeven-C3
 ```
 
 ### 2. Crear y activar el entorno virtual
