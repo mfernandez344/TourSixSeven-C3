@@ -1,0 +1,23 @@
+# Entorno y secretos
+.env
+
+# Entorno virtual
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Base de datos SQLite local
+db.sqlite3
+
+# Archivos multimedia subidos
+media/
+
+# Logs e IDE
+*.log
+.DS_Store
+.vscode/
+.idea/
