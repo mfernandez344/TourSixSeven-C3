@@ -8,9 +8,9 @@ Plataforma web y API REST desarrollada con **Python**, **Django** y **Django RES
 
 | Nombre Completo | Rol / Responsabilidad | Correo |
 | :--- | :--- | :--- |
-| *(Completar Integrante 1)* | Desarrollo Backend / Modelos / API DRF | *(correo@institucion.cl)* |
-| *(Completar Integrante 2)* | Vistas MVT / Integración Clima / Templates | *(correo@institucion.cl)* |
-| *(Completar Integrante 3)* | Pruebas Automatizadas / Documentación / QA | *(correo@institucion.cl)* |
+| * Maximiliano Fernandez * | Base del proyecto / Modelos y Admin — RF01 / Login y API propia — RF04 y RF07 / Pruebas y docs de API | *mfernandezveg@usm.cl* |
+| * Luciano Yañez * | Diseño base y Catálogo — RF02 / API Open-Meteo y Detalle — RF03 y RF06 / Reservas y datos de demo — RF05 / Pruebas y cierre de docs | *lyanez@usm.cl* |
+
 
 ---
 
