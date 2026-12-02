@@ -1,0 +1,137 @@
+:root {
+  --brand-primary: #0f4c5c;
+  --brand-primary-dark: #09323d;
+  --brand-accent: #e36414;
+  --brand-accent-hover: #c8520b;
+  --brand-sand: #f7f4ef;
+  --brand-surface: #ffffff;
+  --brand-text: #1e293b;
+  --brand-muted: #64748b;
+  --radius-card: 1rem;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--brand-sand);
+  color: var(--brand-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.navbar-turismo {
+  background: linear-gradient(135deg, var(--brand-primary-dark), var(--brand-primary));
+  box-shadow: 0 4px 18px rgba(15, 76, 92, 0.18);
+}
+
+.navbar-turismo .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.navbar-turismo .nav-link:hover,
+.navbar-turismo .nav-link.active {
+  color: #ffffff;
+}
+
+.hero-chile {
+  background: linear-gradient(125deg, rgba(9, 50, 61, 0.94) 0%, rgba(15, 76, 92, 0.88) 60%, rgba(227, 100, 20, 0.78) 100%);
+  color: #ffffff;
+  border-radius: 1.25rem;
+  padding: 3rem 2.25rem;
+  box-shadow: 0 16px 36px rgba(9, 50, 61, 0.18);
+}
+
+.btn-accent {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--brand-accent-hover);
+  border-color: var(--brand-accent-hover);
+  color: #ffffff;
+}
+
+.btn-brand {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  background-color: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+  color: #ffffff;
+}
+
+.card-experiencia {
+  border: 1px solid rgba(15, 76, 92, 0.08);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--brand-surface);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-experiencia:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 76, 92, 0.14);
+}
+
+.card-experiencia-img {
+  height: 210px;
+  width: 100%;
+  object-fit: cover;
+  background-color: #cbd5e1;
+}
+
+.detalle-hero-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.badge-categoria {
+  background-color: rgba(15, 76, 92, 0.1);
+  color: var(--brand-primary-dark);
+  font-weight: 600;
+}
+
+.weather-box {
+  background: linear-gradient(135deg, #eef6f9 0%, #f8fbfc 100%);
+  border: 1px solid #cce3eb;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+
+.weather-box-muted {
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  color: var(--brand-muted);
+}
+
+.filter-panel {
+  background-color: var(--brand-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(15, 76, 92, 0.1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.footer-turismo {
+  background-color: #0b242c;
+  color: #cbd5e1;
+}

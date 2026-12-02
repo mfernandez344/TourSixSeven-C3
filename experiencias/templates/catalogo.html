@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block title %}Catálogo de Experiencias · Agencia de Turismo Nacional{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+  <div>
+    <h1 class="h2 fw-bold mb-1">Catálogo de Experiencias</h1>
+    <p class="text-muted mb-0">Filtra por destino, categoría, fecha o disponibilidad de cupos.</p>
+  </div>
+  <span class="badge bg-dark fs-6 px-3 py-2">{{ experiencias|length }} experiencia(s)</span>
+</div>
+
+<section class="filter-panel p-4 mb-4" aria-label="Filtros del catálogo">
+  <form method="get" action="{% url 'catalogo' %}" class="row g-3 align-items-end">
+    <div class="col-md-4 col-lg-3">
+      <label for="filtro-q" class="form-label fw-semibold small">Buscar por texto</label>
+      <input
+        type="text"
+        id="filtro-q"
+        name="q"
+        value="{{ filtros.q }}"
+        class="form-control"
+        placeholder="Ej. Atacama, trekking, vino..."
+      >
+    </div>
+    <div class="col-md-4 col-lg-3">
+      <label for="filtro-categoria" class="form-label fw-semibold small">Categoría</label>
+      <select id="filtro-categoria" name="categoria" class="form-select">
+        <option value="">Todas las categorías</option>
+        {% for cat in categorias %}
+          <option value="{{ cat.id }}" {% if filtros.categoria == cat.id|stringformat:"s" or filtros.categoria|lower == cat.nombre|lower %}selected{% endif %}>
+            {{ cat.nombre }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4 col-lg-3">
+      <label for="filtro-ubicacion" class="form-label fw-semibold small">Ubicación</label>
+      <input
+        type="text"
+        id="filtro-ubicacion"
+        name="ubicacion"
+        value="{{ filtros.ubicacion }}"
+        class="form-control"
+        placeholder="Ej. Valparaíso, Pucón..."
+      >
+    </div>
+    <div class="col-md-4 col-lg-3">
+      <label for="filtro-fecha" class="form-label fw-semibold small">Fecha exacta</label>
+      <input
+        type="date"
+        id="filtro-fecha"
+        name="fecha"
+        value="{{ filtros.fecha }}"
+        class="form-control"
+      >
+    </div>
+
+    <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2">
+      <div class="d-flex flex-wrap gap-4">
+        <div class="form-check form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="filtro-proximas"
+            name="proximas"
+            value="1"
+            {% if filtros.proximas %}checked{% endif %}
+          >
+          <label class="form-check-label fw-semibold" for="filtro-proximas">
+            Próximas (14 días)
+          </label>
+        </div>
+        <div class="form-check form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="filtro-disponibles"
+            name="disponibles"
+            value="1"
+            {% if filtros.disponibles %}checked{% endif %}
+          >
+          <label class="form-check-label fw-semibold" for="filtro-disponibles">
+            Con cupos disponibles
+          </label>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary">Limpiar</a>
+        <button type="submit" class="btn btn-brand px-4">
+          <i class="bi bi-funnel-fill me-1"></i>Filtrar
+        </button>
+      </div>
+    </div>
+  </form>
+</section>
+
+{% if experiencias %}
+  <div class="row g-4">
+    {% for exp in experiencias %}
+      <div class="col-md-6 col-lg-4">
+        <article class="card card-experiencia h-100">
+          <img
+            src="{{ exp.url_imagen }}"
+            data-fallback-src="{% static 'img/default-experiencia.svg' %}"
+            class="card-experiencia-img"
+            alt="Fotografía de {{ exp.nombre }}"
+          >
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2">
+              {% if exp.es_proxima %}
+                <span class="badge bg-warning text-dark">Próxima (14 días)</span>
+              {% endif %}
+              {% if exp.es_fecha_pasada %}
+                <span class="badge bg-secondary">Fecha pasada</span>
+              {% elif exp.cupos_disponibles > 0 %}
+                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                  {{ exp.cupos_disponibles }} cupos disponibles
+                </span>
+              {% else %}
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                  Agotada
+                </span>
+              {% endif %}
+            </div>
+
+            <h2 class="h5 card-title fw-bold mb-1">{{ exp.nombre }}</h2>
+            <p class="small text-muted mb-2">
+              <i class="bi bi-geo-alt me-1"></i>{{ exp.ubicacion }}
+            </p>
+            <p class="small text-secondary mb-2">
+              <i class="bi bi-calendar3 me-1"></i>{{ exp.fecha|date:"d/m/Y" }} &middot; {{ exp.duracion }}
+            </p>
+            <p class="card-text small text-muted mb-3">
+              {{ exp.descripcion|truncatewords:22 }}
+            </p>
+
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              {% for cat in exp.categorias.all %}
+                <span class="badge badge-categoria rounded-pill">{{ cat.nombre }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+              <div>
+                <span class="small text-muted d-block">Por persona</span>
+                <span class="fw-bold fs-5">${{ exp.precio_por_persona|intcomma }} CLP</span>
+              </div>
+              <a href="{% url 'detalle' exp.pk %}" class="btn btn-brand">
+                Ver detalle
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-light border shadow-sm text-center py-5">
+    <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+    <h2 class="h5 fw-bold">No encontramos experiencias con esos filtros</h2>
+    <p class="text-muted mb-3">Prueba ampliando los criterios de búsqueda o limpiando los filtros activos.</p>
+    <a href="{% url 'catalogo' %}" class="btn btn-brand">Ver todo el catálogo</a>
+  </div>
+{% endif %}
+{% endblock %}
