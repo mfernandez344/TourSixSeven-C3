@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Mis Reservas · Agencia de Turismo Nacional{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+  <div>
+    <h1 class="h2 fw-bold mb-1">Mis Reservas</h1>
+    <p class="text-muted mb-0">Gestiona tus reservas activas y consulta tu historial.</p>
+  </div>
+  <a href="{% url 'catalogo' %}" class="btn btn-brand">
+    <i class="bi bi-plus-circle me-1"></i>Explorar más experiencias
+  </a>
+</div>
+
+{% if reservas %}
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Experiencia</th>
+            <th>Fecha salida</th>
+            <th>Participantes</th>
+            <th>Costo total</th>
+            <th>Estado</th>
+            <th>Reservada el</th>
+            <th class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for reserva in reservas %}
+            <tr>
+              <td>
+                {% if reserva.experiencia.publicada %}
+                  <a href="{% url 'detalle' reserva.experiencia.pk %}" class="fw-bold text-decoration-none text-dark">
+                    {{ reserva.experiencia.nombre }}
+                  </a>
+                {% else %}
+                  <span class="fw-bold text-dark">{{ reserva.experiencia.nombre }}</span>
+                {% endif %}
+                <div class="small text-muted">{{ reserva.experiencia.ubicacion }}</div>
+              </td>
+              <td>{{ reserva.experiencia.fecha|date:"d/m/Y" }}</td>
+              <td>{{ reserva.cantidad_participantes }}</td>
+              <td class="fw-semibold">${{ reserva.costo_total|intcomma }} CLP</td>
+              <td>
+                {% if reserva.estado == 'ACTIVA' %}
+                  <span class="badge bg-success-subtle text-success border border-success-subtle">
+                    Activa
+                  </span>
+                {% else %}
+                  <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
+                    Cancelada
+                  </span>
+                {% endif %}
+              </td>
+              <td class="small text-muted">{{ reserva.fecha_reserva|date:"d/m/Y H:i" }}</td>
+              <td class="text-end">
+                {% if reserva.estado == 'ACTIVA' %}
+                  <form method="post" action="{% url 'cancelar_reserva' reserva.pk %}" class="d-inline js-confirm-cancel">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-x-circle me-1"></i>Cancelar
+                    </button>
+                  </form>
+                {% else %}
+                  <span class="small text-muted">
+                    Cancelada {{ reserva.fecha_cancelacion|date:"d/m/Y H:i" }}
+                  </span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-light border shadow-sm text-center py-5">
+    <i class="bi bi-calendar2-x fs-1 text-muted d-block mb-2"></i>
+    <h2 class="h5 fw-bold">Aún no tienes reservas registradas</h2>
+    <p class="text-muted mb-3">Descubre nuestras experiencias disponibles en todo Chile y reserva tu próxima aventura.</p>
+    <a href="{% url 'catalogo' %}" class="btn btn-accent">Ir al catálogo</a>
+  </div>
+{% endif %}
+{% endblock %}
