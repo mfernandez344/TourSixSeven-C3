@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#0f3d4c" />
+  <polygon points="0,500 260,180 480,500" fill="#1b5e73" />
+  <polygon points="320,500 560,140 800,500" fill="#144d5f" />
+  <polygon points="560,140 510,215 560,195 610,215" fill="#e2f1f5" />
+  <text x="400" y="445" fill="#ffffff" font-family="sans-serif" font-size="28" text-anchor="middle">Experiencia Turística Chile</text>
+</svg>
